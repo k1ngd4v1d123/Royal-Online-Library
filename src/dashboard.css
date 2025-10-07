@@ -1,0 +1,474 @@
+/* dashboard.css — cleaned, unified, refined
+   - Keeps both .books-panel (left overlay) and .side-panel (right slide-in)
+   - Preserves upload form styles and books list styles
+   - Single :root, no duplicate rules
+*/
+
+:root {
+  --header-h: 75px;
+  --sidebar-w: 220px;
+  --primary: #32a852;
+  --primary-dark: #267a3f;
+  --bg-dark: #1e1f23;
+  --bg-darker: #2c2f36;
+  --text-light: #fff;
+  --panel-w: 420px;
+}
+
+/* ===== Main layout ===== */
+.main {
+  display: flex;
+  padding-top: var(--header-h); /* offset for fixed header */
+  min-height: calc(100vh - var(--header-h));
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--text-light);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  position: sticky;
+  top: var(--header-h);
+  align-self: flex-start;
+  width: var(--sidebar-w);
+  height: calc(100vh - var(--header-h));
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+  border-right: 2px solid rgba(255,255,255,0.03);
+  color: var(--primary);
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.sidebar div {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.15s;
+}
+.sidebar div:hover {
+  background-color: var(--primary);
+  color: var(--text-light);
+  transform: translateX(4px);
+}
+
+/* ===== Dashboard main area ===== */
+.dashboard-main {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* ===== Stat cards ===== */
+.stats {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  flex: 1;
+  background: var(--bg-dark);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  text-align: center;
+  font-weight: 700;
+  color: var(--primary);
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Sections (content blocks) ===== */
+.books,
+.sales,
+.settings {
+  margin-bottom: 32px;
+  background: var(--bg-darker);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+}
+
+.books h2,
+.sales h2,
+.settings h2 {
+  margin-bottom: 14px;
+  color: var(--primary);
+}
+
+/* ===== Upload form ===== */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.upload-form input[type="text"],
+.upload-form textarea,
+.upload-form input[type="file"] {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.upload-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.upload-form button {
+  background-color: var(--primary);
+  border: none;
+  color: var(--text-light);
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.22s ease, transform 0.12s;
+}
+.upload-form button:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* Upload status message (right under the form) */
+.upload-form + p {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: -4px;
+  color: #f0f0f0;
+}
+.upload-form + p:empty {
+  display: none;
+}
+.upload-form + p::before {
+  content: "📢 ";
+}
+
+/* ===== Books panel (left overlay, slides in from sidebar) ===== */
+.books-panel-overlay {
+  position: fixed;
+  top: var(--header-h);
+  left: var(--sidebar-w);
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1100;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.books-panel {
+  width: var(--panel-w);
+  max-width: 95%;
+  height: calc(100% - 20px);
+  margin: 10px 0;
+  background: linear-gradient(180deg, var(--bg-darker), var(--bg-dark));
+  color: var(--text-light);
+  border-radius: 8px;
+  box-shadow: 0 10px 36px rgba(0,0,0,0.55);
+  padding: 16px;
+  overflow-y: auto;
+  transform: translateX(-20px);
+  animation: slideInFromSidebar 220ms ease-out forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.books-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.books-panel-top h3 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 18px;
+}
+
+/* Books list styles */
+.books-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.book-item {
+  background: rgba(0,0,0,0.12);
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.book-title { font-weight: 700; color: var(--text-light); }
+.book-date { font-size: 13px; color: rgba(255,255,255,0.6); }
+.book-sub { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.book-desc { color: rgba(255,255,255,0.88); font-size: 13px; flex: 1; }
+.book-actions { display:flex; gap:8px; align-items:center; }
+
+/* Book action buttons */
+.book-action {
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.book-action.view { background: var(--primary); color: var(--text-light); }
+.book-action.delete { background: #c94b4b; color: var(--text-light); }
+
+/* small messages inside panel */
+.books-panel-loading,
+.books-panel-empty,
+.books-panel-error {
+  padding: 12px;
+  text-align: center;
+  color: rgba(255,255,255,0.9);
+}
+
+@keyframes slideInFromSidebar {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ===== Right-side sliding panels (uniform) ===== */
+.side-panel {
+  position: fixed;
+  top: var(--header-h);
+  right: -440px; /* hidden by default */
+  width: 400px;
+  max-width: 92%;
+  height: calc(100vh - var(--header-h));
+  background: var(--bg-darker);
+  box-shadow: -6px 0 18px rgba(0,0,0,0.5);
+  transition: right 0.32s cubic-bezier(.2,.9,.2,1);
+  display: flex;
+  flex-direction: column;
+  z-index: 1200;
+  border-left: 2px solid rgba(50,168,82,0.12);
+  border-radius: 12px 0 0 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.side-panel.open { right: 0; }
+
+.side-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  background: var(--bg-dark);
+  color: var(--primary);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+.side-panel-body {
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* single .close-btn definition used by both panel types */
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: color 0.18s, background 0.12s;
+}
+.close-btn:hover { color: var(--text-light); background: rgba(255,255,255,0.03); }
+
+/* ===== Utilities & responsiveness ===== */
+@media (max-width: 900px) {
+  .stat-card { font-size: 14px; padding: 14px; }
+  .sidebar { width: 200px; }
+  :root { --panel-w: 360px; }
+}
+
+@media (max-width: 700px) {
+  .books-panel-overlay { left: 0; }
+  .books-panel { width: 100%; border-radius: 0; height: 100%; margin: 0; }
+  .side-panel { width: 100%; right: -100%; border-radius: 0; }
+  .side-panel.open { right: 0; }
+}
+
+/* ===== Hide scrollbars (optional) ===== */
+body {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+body::-webkit-scrollbar { display: none; }
+
+/* ===== Settings panel buttons ===== */
+.books-panel-body > div > button {
+  background-color: var(--primary);
+  border: none;
+  color: var(--text-light);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.books-panel-body > div > button:hover {
+  background-color: var(--primary-dark);
+}
+
+/* ===== Forms inside the panel ===== */
+.books-panel-body form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.books-panel-body input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.books-panel-body button[type="submit"] {
+  background-color: var(--primary);
+  border: none;
+  color: var(--text-light);
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.books-panel-body button[type="submit"]:hover {
+  background-color: var(--primary-dark);
+}
+
+/* ===== Left-side sliding panel (same as books panel) ===== */
+.left-panel-overlay {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  bottom: 0;
+  width: auto; /* let it shrink-wrap the panel */
+  display: block; /* not flex, avoid stretching */
+  background: rgba(0,0,0,0.1); /* optional dim */
+  z-index: 1100;
+}
+
+.left-panel {
+  width: 420px; /* fixed panel width */
+  max-width: 95%;
+  height: calc(100vh - var(--header-h));
+  background: var(--bg-darker);
+  box-shadow: 4px 0 20px rgba(0,0,0,0.55);
+  padding: 16px;
+  overflow-y: auto;
+  animation: slideInFromLeft 220ms ease-out forwards;
+}
+
+.left-panel.open {
+  left: 0;
+}
+
+/* Header & body inside left panel */
+.left-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  background: var(--bg-dark);
+  color: var(--primary);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.left-panel-body {
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Optional: add slide-in animation */
+@keyframes slideInFromLeft {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.left-panel.open {
+  animation: slideInFromLeft 220ms ease-out forwards;
+}
+
+.sales-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.sale-card {
+  background: rgba(50,168,82,0.1);
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sale-title {
+  font-weight: 700;
+  color: #fff;
+}
+
+.sale-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #eee;
+}
+
